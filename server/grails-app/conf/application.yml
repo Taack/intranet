@@ -229,14 +229,15 @@ grails:
             filters: none
           - pattern: /noFilter/**
             filters: none
-          - pattern: /**/js/**
-            filters: none
-          - pattern: /**/css/**
-            filters: none
           - # Traditional Chain
             pattern: /**
             filters: JOINED_FILTERS
       controllerAnnotations.staticRules:
+        - pattern: /login/impersonate
+          access:
+            - ROLE_SWITCH_USER
+            - IS_AUTHENTICATED_FULLY
+
         - pattern: /logout
           access:
             - permitAll
@@ -247,12 +248,6 @@ grails:
           access:
             - permitAll
         - pattern: /assets/**
-          access:
-            - permitAll
-        - pattern: /**/js/**
-          access:
-            - permitAll
-        - pattern: /**/css/**
           access:
             - permitAll
         #-

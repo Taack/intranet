@@ -24,7 +24,7 @@ import org.grails.datastore.gorm.GormEntity
 import org.springframework.web.multipart.MultipartFile
 import org.springframework.web.multipart.MultipartHttpServletRequest
 import org.taack.*
-import taack.render.TaackSaveService
+import taack.domain.TaackSaveService
 import taack.ui.TaackUi
 import taack.ui.TaackUiConfiguration
 import taack.ui.dsl.UiMenuSpecifier

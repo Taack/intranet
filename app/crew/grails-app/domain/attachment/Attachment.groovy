@@ -2,6 +2,7 @@ package attachment
 
 import attachment.config.AttachmentContentType
 import attachment.config.AttachmentContentTypeCategory
+import crew.User
 import grails.compiler.GrailsCompileStatic
 import taack.ast.annotation.TaackFieldEnum
 import taack.domain.IDomainHistory
@@ -71,7 +72,7 @@ class Attachment extends TaackDocument implements IDomainHistory<Attachment> {
     Attachment cloneDirectObjectData() {
         if (this.id) {
             Attachment oldValue = new Attachment()
-            oldValue.userCreated = userUpdated ?: userCreated
+            oldValue.userCreated = (User)userUpdated ?: userCreated
             log.info "Attachment::cloneDirectObjectData ${version} ${userCreated}: ${dateCreated}, ${userUpdated}: ${lastUpdated} for ${name}"
             oldValue.filePath = filePath
             oldValue.originalName = originalName

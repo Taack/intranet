@@ -9,6 +9,7 @@ class UrlMappings {
 
         "/$controller/$action?/$id?(.$format)?"{
             constraints {
+                id validator: { it == null || it.isLong() }
             }
         }
 
