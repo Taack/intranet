@@ -1,6 +1,7 @@
 package attachment
 
 import attachment.config.TermGroupConfig
+import crew.config.SupportedLanguage
 import grails.compiler.GrailsCompileStatic
 import org.springframework.context.i18n.LocaleContextHolder
 import taack.ast.annotation.TaackFieldEnum
@@ -33,7 +34,7 @@ class Term {
         return parent.getTopParent()
     }
 
-    Map translations
+    Map<SupportedLanguage, String> translations
 
     static constraints = {
         name nullable: false, unique: 'termGroupConfig', validator: { String val, Term obj ->

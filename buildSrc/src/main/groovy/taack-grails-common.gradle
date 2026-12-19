@@ -86,7 +86,6 @@ dependencies {
     implementation "org.apache.grails:grails-spring-security"
     implementation "org.apache.grails:grails-spring-security-rest"
     implementation "com.google.protobuf:protobuf-java:${protobufVersion}"
-    runtimeOnly "com.h2database:h2"
 }
 
 tasks.named("jar") {

@@ -1,23 +1,60 @@
 plugins {
     id 'taack-grails-webapp'
+    id 'taack-grails-security'
+    id 'com.skillsjars.gradle-plugin' version '0.2.0'
 }
+
 
 dependencies {
     implementation("org.apache.tomcat:tomcat-jdbc")
     implementation("org.springframework.boot:spring-boot-jdbc")
+    implementation("org.apache.grails:grails-quartz")
+
+    skill 'org.apache.grails.skills:grails-developer'
+    skill 'org.apache.grails.skills:grails-8-upgrade'
+    runtimeOnly 'org.springframework.boot:spring-boot-properties-migrator'
+    runtimeOnly "com.h2database:h2"
+    runtimeOnly "com.zaxxer:HikariCP"
+
+
+    integrationTestImplementation "org.apache.grails:grails-testing-support-web"
+    integrationTestImplementation "org.apache.grails:grails-testing-support-datamapping"
+    integrationTestImplementation "org.spockframework:spock-core"
+    integrationTestImplementation "org.apache.grails:grails-quartz"
+}
+
+tasks.named('integrationTest', Test) {
+    useJUnitPlatform()
+}
+
+bootRun {
+    ignoreExitValue true
+    jvmArgs(
+            '-Dspring.output.ansi.enabled=always',
+            '-XX:TieredStopAtLevel=1',
+            '--enable-native-access=ALL-UNNAMED',
+            '-Xss4m'
+            // '-Xss10m'
+    )
+}
+
+bootJar {
+    enabled = true
+    requiresUnpack '**/asciidoctorj*.jar'
+    manifest {
+        attributes["Add-Opens"] = "java.base/java.io java.base/sun.nio.ch"
+    }
+
 }
 
 grails {
-    exploded = true
-
     plugins {
-        implementation 'org.taack:taack-ui'
-        implementation 'org.taack:taack-ui-pdf'
-        implementation 'org.taack:taack-ui-jdbc'
-
         for (String p in gradle.ext.taackPlugins) {
             implementation project(':' + p)
         }
     }
 }
 
+skillsjars {
+    outputDir = layout.projectDirectory.dir('.agents/skills')
+}
