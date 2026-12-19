@@ -1,13 +1,31 @@
 plugins {
     id 'taack-grails-webapp'
+    id 'taack-grails-security'
+    id 'com.skillsjars.gradle-plugin' version '0.2.0'
 }
+
 
 dependencies {
     implementation("org.apache.tomcat:tomcat-jdbc")
+    implementation("org.springframework.boot:spring-boot-jdbc")
+    implementation("org.apache.grails:grails-quartz")
+
+    skill 'org.apache.grails.skills:grails-developer'
+    skill 'org.apache.grails.skills:grails-8-upgrade'
+    runtimeOnly 'org.springframework.boot:spring-boot-properties-migrator'
+    runtimeOnly "com.h2database:h2"
+    runtimeOnly "com.zaxxer:HikariCP"
+
+
+    integrationTestImplementation "org.apache.grails:grails-testing-support-web"
+    integrationTestImplementation "org.apache.grails:grails-testing-support-datamapping"
+    integrationTestImplementation "org.spockframework:spock-core"
+    integrationTestImplementation "org.apache.grails:grails-quartz"
 }
-//application {
-//    mainClass.set("taack.website.Application")
-//}
+
+tasks.named('integrationTest', Test) {
+    useJUnitPlatform()
+}
 
 bootRun {
     ignoreExitValue true
@@ -18,14 +36,6 @@ bootRun {
             '-Xss4m'
             // '-Xss10m'
     )
-//    sourceResources sourceSets.main
-//    String springProfilesActive = 'spring.profiles.active'
-//    systemProperty springProfilesActive, System.getProperty(springProfilesActive)
-//    systemProperty 'server.port', '8443'
-//    systemProperty 'server.ssl.enabled', 'true'
-//    systemProperty 'server.ssl.key-store', './localkeystore'
-//    systemProperty 'server.ssl.key-store-password', 'mysecret'
-//    systemProperty 'server.ssl.key-password', 'mysecret'
 }
 
 bootJar {
@@ -37,42 +47,14 @@ bootJar {
 
 }
 
-tasks.register('generateTaackAppTask', generateTaackApp.GenerateTaackAppTask) {
-    group = 'help'
-    description = 'Create a Taack app module'
-    outputDirectory = file('../app')
-    appName = System.getProperty("modName")
-}
-
 grails {
-    exploded = true
-
     plugins {
-        implementation 'org.taack:taack-ui'
-        implementation 'org.taack:taack-ui-pdf'
-        implementation 'org.taack:taack-ui-jdbc'
-
         for (String p in gradle.ext.taackPlugins) {
             implementation project(':' + p)
         }
     }
 }
 
-bootBuildImage {
-    builder = "paketobuildpacks/builder-noble-java-tiny:latest"
-    buildpacks.add("paketo-buildpacks/java-native-image@11.12.0")
-
-    environment = [
-            "BPL_SPRING_AOT_ENABLED"         : "true",
-            "BP_SPRING_AOT_ENABLED"          : "true",
-            "BP_JVM_VERSION"                 : "24",
-            "BP_NATIVE_IMAGE_BUILD_ARGUMENTS": """
-				-march=compatibility
-				--gc=serial
-				-R:MaxHeapSize=256m
-				-O3
-				-J-XX:MaxRAMPercentage=80.0
-			""",
-            "BP_HEALTH_CHECKER_ENABLED"      : "true"
-    ]
+skillsjars {
+    outputDir = layout.projectDirectory.dir('.agents/skills')
 }

@@ -1,0 +1,5 @@
+dependencies {
+    implementation "org.apache.grails:grails-spring-security"
+    implementation "org.taack:taack-ui-sec:${taackUiVersion}"
+}
+

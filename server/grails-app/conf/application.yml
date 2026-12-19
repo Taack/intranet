@@ -1,134 +1,46 @@
----
-grails:
-  profile: web
-  codegen:
-    defaultPackage: taack.website
-  gorm:
-    reactor:
-      # Whether to translate GORM events into Reactor events
-      # Disabled by default for performance reasons
-      events: false
 info:
   app:
     name: '@info.app.name@'
     version: '@info.app.version@'
     grailsVersion: '@info.app.grailsVersion@'
-spring:
-  jmx:
-    unique-names: true
-  main:
-    banner-mode: "off"
-  groovy:
-    template:
-      check-template-location: false
-  devtools:
-    restart:
-      additional-exclude:
-        - '*.gsp'
-        - '**/*.gsp'
-        - '*.gson'
-        - '**/*.gson'
-        - 'logback.groovy'
-        - '*.properties'
-management:
-  endpoints:
-    enabled-by-default: false
-
----
 grails:
-  mime:
-    disable:
-      accept:
-        header:
-          userAgents:
-            - Gecko
-            - WebKit
-            - Presto
-            - Trident
-    types:
-      all: '*/*'
-      atom: application/atom+xml
-      css: text/css
-      csv: text/csv
-      form: application/x-www-form-urlencoded
-      html:
-        - text/html
-        - application/xhtml+xml
-      js: text/javascript
-      json:
-        - application/json
-        - text/json
-      multipartForm: multipart/form-data
-      pdf: application/pdf
-      rss: application/rss+xml
-      text: text/plain
-      hal:
-        - application/hal+json
-        - application/hal+xml
-      xml:
-        - text/xml
-        - application/xml
-  urlmapping:
-    cache:
-      maxsize: 1000
-  controllers:
-    defaultScope: singleton
-
-  converters:
-    encoding: UTF-8
+  codegen:
+    defaultPackage: taack.website
+  profile: web
   views:
-    default:
-      codec: html
     gsp:
       encoding: UTF-8
-      htmlcodec: xml
       codecs:
-        expression: html
         scriptlet: html
-        taglib: none
-        staticparts: none
 
 ---
-server:
-  port: 9442                                            # The port to listen on
-  tomcat:
-      max-part-header-size: 65536
-      max-part-count: 80
-  max-http-request-header-size: 2048KB
-
----
+dataSource:
+  driverClassName: org.h2.Driver
+  username: sa
+  password: ''
+  pooled: true
+  jmxExport: true
+environments:
+  development:
+    dataSource:
+      dbCreate: update
+      url: jdbc:h2:./intranetDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
+  test:
+    dataSource:
+      dbCreate: update
+      url: jdbc:h2:mem:testDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
+  production:
+    dataSource:
+      dbCreate: none
+      url: jdbc:h2:./prodDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
 hibernate:
   cache:
     queries: false
     use_second_level_cache: false
     use_query_cache: false
-dataSource:
-  dbCreate: update
-  pooled: true
-  jmxExport: true
-  driverClassName: org.h2.Driver
-  username: sa
-  password: ''
-
-environments:
-  development:
-    dataSource:
-      url: jdbc:h2:./intranetDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
-  test:
-    dataSource:
-      dbCreate: create-drop
-      url: jdbc:h2:mem:testDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
-  production:
-    dataSource:
-      dbCreate: update
-      url: jdbc:h2:./prodDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
 ---
 taack.admin.password: ChangeIt
 grails:
-  controllers:
-    upload:
-      maxFileSize: 1_000_000_000
-      maxRequestSize: 1_000_000_000
   plugin:
     springsecurity:
       rest:
@@ -140,49 +52,6 @@ grails:
 intranet.noSsh: true
 intranet.root: ${HOME}/intranetFilesGH
 ---
-taack-ui:
-  defaultTitle: Intranet
-  root: ${HOME}/taack
-  resources: ${HOME}/taack/resources
-  logoFileName: taack-logo-small-web.svg
-  logoWidth: 150
-  logoHeight: 40
-  hasMenuLogin: true
-  outlineContainer: true
-  bgColor: '#05294c'
-  fgColor: '#eeeeee'
-  bodyBgColor: '#fff'
-  javaPath: /usr/bin/java
-  plantUmlPath: ${HOME}/plantuml-gplv2-1.2024.0.jar
-  solrUrl: 'http://localhost:8983/solr/taack'
----
-intercom:
-  vegaPath: ${HOME}/dev/yarn/vega/packages/vega-cli/bin/
----
-exe:
-  dot.path: ${EXE_DOT_PATH:dot} # Used by Taack-ui to display some graphs
-  convertPath: ${EXE_CONVERT_PATH:convert}
-  unzipPath: ${EXE_UNZIP_PATH:unzip}
-  westonPath: ${EXE_WESTON_PATH:weston}
-plm:
-  freecadPath: ${PLM_FREECAD_PATH:${HOME}/freecad-app-link}
-  singleInstance: true
-  # headless: true # Use weston to give FreeCAD a display. Default true on Linux / false if not
-edges:
-  storePassword: ChangeIt
-
----
-dwg:
-  qcadFolder: ${HOME}/qcad-dir-link
-
-stp:
-  #  freecadPath: ${HOME}/FreeCAD_1.0.0-conda-Linux-x86_64-py311.AppImage
-  freecadPath: ${HOME}/freecad-app-link
-  xvfbRun: false
-  singleInstance: true
-  offscreen: true
-  useWeston: true
----
 client.js.path: ''
 bootstrap.js.tag: '<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" async crossorigin="anonymous"></script>'
 bootstrap.css.tag: '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">'
@@ -190,8 +59,12 @@ bootstrap.css.tag: '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dis
 
 collabora.url: http://127.0.0.1:9980/
 
----
 spring:
+  servlet:
+    multipart:
+      maxRequestSize: 1_610_612_736
+      maxFileSize: 1_610_612_736
+
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
@@ -229,14 +102,15 @@ grails:
             filters: none
           - pattern: /noFilter/**
             filters: none
-          - pattern: /**/js/**
-            filters: none
-          - pattern: /**/css/**
-            filters: none
           - # Traditional Chain
             pattern: /**
             filters: JOINED_FILTERS
       controllerAnnotations.staticRules:
+        - pattern: /login/impersonate
+          access:
+            - ROLE_SWITCH_USER
+            - IS_AUTHENTICATED_FULLY
+
         - pattern: /logout
           access:
             - permitAll
@@ -249,12 +123,6 @@ grails:
         - pattern: /assets/**
           access:
             - permitAll
-        - pattern: /**/js/**
-          access:
-            - permitAll
-        - pattern: /**/css/**
-          access:
-            - permitAll
         #-
         #  pattern: /**/images/**
         #   access:
@@ -262,3 +130,6 @@ grails:
         - pattern: /**/favicon.ico
           access:
             - permitAll
+
+quartz:
+  autoStartup: true

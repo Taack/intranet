@@ -1,26 +1,32 @@
 plugins {
     id 'java-library'
+    id 'codenarc'
 }
 
 version = "0.6"
 group = "org.taack"
 
+
 repositories {
-    mavenLocal()
     mavenCentral()
-    maven { url = 'https://repo.grails.org/grails/restricted' }
+    gradlePluginPortal()
+    maven {
+        url = 'https://repo.grails.org/grails/restricted'
+        mavenContent {
+            releasesOnly()
+        }
+    }
 }
 
 dependencies {
-    implementation platform("org.apache.grails:grails-bom:$grailsVersion")
-
+    implementation "org.apache.grails:grails-core"
+    implementation "org.apache.grails:grails-data-hibernate7"
+    implementation "org.apache.grails:grails-gsp"
+    implementation platform("org.apache.grails:grails-hibernate7-bom:$grailsVersion")
     implementation "org.springframework.boot:spring-boot-starter-logging"
     implementation "org.springframework.boot:spring-boot-starter-validation"
     implementation "org.springframework.boot:spring-boot-autoconfigure"
     implementation "org.springframework.boot:spring-boot-starter"
-    implementation "org.apache.grails:grails-core"
-    implementation "org.apache.grails:grails-gsp"
-
 
     implementation("org.apache.grails:grails-logging")
     implementation("org.apache.grails:grails-databinding")
@@ -29,24 +35,20 @@ dependencies {
     implementation("org.apache.grails:grails-async")
     implementation("org.apache.grails:grails-rest-transforms")
     implementation("org.apache.grails:grails-services")
-    implementation("org.apache.grails:grails-data-hibernate5")
 
     implementation "org.taack:taack-ui:${taackUiVersion}"
+    implementation "org.taack:taack-ui-sec:${taackUiVersion}"
     implementation "org.taack:taack-ui-pdf:${taackUiVersion}"
     implementation "org.taack:taack-ui-asciidoc:${taackUiVersion}"
     implementation "org.taack:taack-ui-jdbc:${taackUiVersion}"
     implementation "org.taack:taack-ui-search:${taackUiVersion}"
     implementation "org.taack:taack-ui-ssh:${taackUiVersion}"
     implementation "org.apache.grails:grails-spring-security"
-    implementation "com.google.protobuf:protobuf-java"
-//    implementation 'org.questdb:questdb:8.3.2'
-    runtimeOnly "com.h2database:h2"
+    implementation "org.apache.grails:grails-spring-security-rest"
+    implementation "com.google.protobuf:protobuf-java:${protobufVersion}"
 }
-
-//java {
-//    sourceCompatibility = JavaVersion.toVersion("17")
-//}
 
 tasks.named("jar") {
     duplicatesStrategy = 'include'
 }
+

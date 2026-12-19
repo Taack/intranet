@@ -3,11 +3,16 @@ plugins {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
-    gradlePluginPortal() // so that external plugins can be resolved in dependencies section
-    maven { url "https://repo.grails.org/grails/restricted" }
+    gradlePluginPortal()
+    maven {
+        url = 'https://repo.grails.org/grails/restricted'
+        mavenContent {
+            releasesOnly()
+        }
+    }
 }
+
 
 def props = new Properties()
 file('../gradle.properties').withInputStream { props.load(it) }
