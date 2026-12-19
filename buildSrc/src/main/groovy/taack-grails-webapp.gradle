@@ -1,17 +1,15 @@
 plugins {
     id 'taack-grails-assets-common'
-//    id 'org.apache.grails.gradle.grails-exploded'
     id 'org.apache.grails.gradle.grails-web'
     id 'war'
 }
 
 dependencies {
     profile "org.apache.grails.profiles:web"
-//    developmentOnly("org.springframework.boot:spring-boot-devtools")
+    developmentOnly("org.springframework.boot:spring-boot-devtools")
 //    console "org.apache.grails:grails-console"
 
     implementation("org.apache.grails:grails-web-boot")
-    implementation("org.apache.grails:grails-gsp")
 
     implementation("org.springframework.boot:spring-boot-autoconfigure")
     implementation("org.springframework.boot:spring-boot-starter")
@@ -23,4 +21,3 @@ dependencies {
     runtimeOnly "cloud.wondrify:asset-pipeline-grails"
     runtimeOnly("org.apache.tomcat:tomcat-jdbc")
 }
-

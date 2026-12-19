@@ -262,3 +262,6 @@ grails:
         - pattern: /**/favicon.ico
           access:
             - permitAll
+
+quartz:
+  autoStartup: true
