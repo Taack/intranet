@@ -86,30 +86,10 @@ dependencies {
     implementation "org.apache.grails:grails-spring-security"
     implementation "org.apache.grails:grails-spring-security-rest"
     implementation "com.google.protobuf:protobuf-java:${protobufVersion}"
-//    implementation 'org.questdb:questdb:8.3.2'
+    runtimeOnly "com.h2database:h2"
 }
-
-//java {
-//    sourceCompatibility = JavaVersion.toVersion("17")
-//}
 
 tasks.named("jar") {
     duplicatesStrategy = 'include'
 }
 
-//// See https://github.com/apache/grails-core/issues/15293
-//tasks.withType(GroovyCompile).configureEach {
-//    groovyOptions.with {
-//        optimizationOptions.indy = false
-//    }
-//}
-
-// Applied directly in this convention plugin: Grails Gradle plugins apply groovy-base rather than groovy,
-// so plugins.withId('groovy') hooks never fire on Grails modules.
-codenarc {
-    // Gradle's default CodeNarc parses Groovy 3; Grails 7 sources are Groovy 4.
-    toolVersion = '3.6.0-groovy-4.0'
-    configFile = rootProject.file('config/codenarc/codenarc.xml')
-    // Test sources are exempt from the print-statement rules.
-    sourceSets = [sourceSets.main]
-}

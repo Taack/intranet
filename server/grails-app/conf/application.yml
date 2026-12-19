@@ -125,10 +125,6 @@ environments:
 ---
 taack.admin.password: ChangeIt
 grails:
-  controllers:
-    upload:
-      maxFileSize: 1_000_000_000
-      maxRequestSize: 1_000_000_000
   plugin:
     springsecurity:
       rest:
@@ -192,6 +188,11 @@ collabora.url: http://127.0.0.1:9980/
 
 ---
 spring:
+  servlet:
+    multipart:
+      maxRequestSize: 1_610_612_736
+      maxFileSize: 1_610_612_736
+
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
