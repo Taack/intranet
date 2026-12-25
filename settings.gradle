@@ -2,10 +2,19 @@ include 'server'
 
 gradle.ext.taackPlugins = []
 
+List<String> excludedDirs = []
+/*
+ * List CRM deps:
+ * ./gradlew crm:dependencies | grep '^+--- project [a-z]' | sort -u | awk -F' ' '{print $3}' | xargs | tr ' ' ','
+ */
+List<String> includedDirs = []
 file('app').eachDir { File dir ->
-//    if (!dir.name.contains('base-prod')) {
+        if (excludedDirs.contains(dir.name))
+                return
+        if (includedDirs.size() > 0 && !includedDirs.contains(dir.name))
+                return
         include dir.name
         gradle.ext.taackPlugins << dir.name
         project(":${dir.name}").projectDir = dir
-//    }
 }
+include 'server'
